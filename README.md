@@ -130,41 +130,6 @@ SVS 会自动完成布局测量/构图、语义化 SVG 1.1 手绘、结构校验
 
 *注：第二张为 Illustrator 矢量绘制结果的 PNG 预览，PNG 本身不是矢量文件。*
 
-## 科研图元绘制示例（Antigravity 高精细新版）
-
-以下示例均未使用参考图重建，由新版本 SVS 直接绘制为分层可编辑纯矢量图（无需打开 AI / PPT 即可生成，亦支持直接拖入 AI / PPT 二次编辑）。
-
-### 升级版科研图元库示例（共 60 个高精细矢量资产）
-
-下列 10 个图元节选自 SVS 新版高精细科研图元库，覆盖生物学、医学解剖、实验器皿和常用仪器。页面直接渲染可编辑 SVG 源文件：
-
-<table>
-  <tr>
-    <td align="center" width="20%"><img src="scientific-vector-studio/assets/scientific-library/biology/animal-cell.svg" alt="动物细胞" width="140"><br><sub>动物细胞</sub></td>
-    <td align="center" width="20%"><img src="scientific-vector-studio/assets/scientific-library/biology/plant-cell.svg" alt="植物细胞" width="140"><br><sub>植物细胞</sub></td>
-    <td align="center" width="20%"><img src="scientific-vector-studio/assets/scientific-library/biology/mitochondrion.svg" alt="线粒体" width="140"><br><sub>线粒体</sub></td>
-    <td align="center" width="20%"><img src="scientific-vector-studio/assets/scientific-library/biology/antibody.svg" alt="抗体" width="140"><br><sub>抗体</sub></td>
-    <td align="center" width="20%"><img src="scientific-vector-studio/assets/scientific-library/medical/human-heart.svg" alt="心脏" width="140"><br><sub>心脏</sub></td>
-  </tr>
-  <tr>
-    <td align="center" width="20%"><img src="scientific-vector-studio/assets/scientific-library/labware/test-tube.svg" alt="试管" width="140"><br><sub>试管</sub></td>
-    <td align="center" width="20%"><img src="scientific-vector-studio/assets/scientific-library/labware/graduated-cylinder.svg" alt="量筒" width="140"><br><sub>量筒</sub></td>
-    <td align="center" width="20%"><img src="scientific-vector-studio/assets/scientific-library/labware/micropipette.svg" alt="移液器" width="140"><br><sub>移液器</sub></td>
-    <td align="center" width="20%"><img src="scientific-vector-studio/assets/scientific-library/instruments/benchtop-centrifuge.svg" alt="台式离心机" width="140"><br><sub>台式离心机</sub></td>
-    <td align="center" width="20%"><img src="scientific-vector-studio/assets/scientific-library/instruments/compound-microscope.svg" alt="复式显微镜" width="140"><br><sub>复式显微镜</sub></td>
-  </tr>
-</table>
-
-### 写实单道可调微量移液器（20–200 μL）
-
-![SVS Antigravity 版本独立绘制的高精细微量移液器矢量图预览](examples/scientific-asset-drawing/micropipette-realistic-antigravity.png)
-
-### 写实模块化高效液相色谱仪（HPLC）
-
-![SVS Antigravity 版本独立绘制的写实 HPLC 可编辑矢量图效果预览](examples/scientific-asset-drawing/hplc-realistic-antigravity.png)
-
-*注：以上两张为 Antigravity 独立输出的纯 SVG 1.1 可编辑矢量图的 PNG 预览，所有结构部件与数字文本均保留独立矢量分组与实时可编辑性。*
-
 ## 免费体验与买断
 
 - **参考图重建**免费体验 1 张；**科研图元绘制**免费体验 2 张，两项额度分别计算。
