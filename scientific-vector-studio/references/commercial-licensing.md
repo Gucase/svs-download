@@ -2,9 +2,9 @@
 
 ## Customer offer
 
-Reference Reconstruction includes one free unique figure. Scientific Asset Drawing includes two free unique canvases/briefs. The allowances are independent. After the allowance for either mode is used, CNY 39 buys one personal SVS authorization for one computer; that same `.svslicense` file unlocks unlimited use of both modes. Illustrator and PowerPoint on that computer share the authorization. No account or server is required. Codex third-party usage allowance is not included.
+Reference Reconstruction includes one free unique figure. Scientific Asset Drawing includes two free unique canvases/briefs. The allowances are independent. After the allowance for either mode is used, CNY 39 buys one personal SVS authorization for one computer; that same `.svslicense` file unlocks unlimited use of both modes. Standalone SVG delivery, Illustrator and PowerPoint on that computer share the authorization. No account or server is required. Third-party AI tool/model usage allowance is not included.
 
-Use one stable generation ID while the reference or scientific brief remains unchanged. Technical failures, corrections and output to both Illustrator and PowerPoint do not consume additional trial figures. New reference images, scientific content/panels or materially different compositions count as new figures in their corresponding trial mode. Reserve with `reference_reconstruction` or `scientific_asset_drawing` before app mutation, commit only on success and cancel failures. Pending reservations occupy that mode's free slots until completed or cancelled; do not reset the ledger to release them.
+Use one stable generation ID while the reference or scientific brief remains unchanged. Technical failures, corrections and output to standalone SVG, Illustrator and PowerPoint do not consume additional trial figures. New reference images, scientific content/panels or materially different compositions count as new figures in their corresponding trial mode. Reserve with `reference_reconstruction` or `scientific_asset_drawing` before final SVG delivery (`scripts/deliver_svg.ps1` / `scripts/deliver_svg.py`) or app mutation, commit only on success and cancel failures. Pending reservations occupy that mode's free slots until completed or cancelled; do not reset the ledger to release them.
 
 ## Import and status
 
@@ -23,7 +23,7 @@ If the user supplies an authorization file and requests activation, inspect its 
 & "<installed-skill>/scripts/license_status.ps1"
 ```
 
-Use `-PythonExecutable` if Python discovery selects an environment without `cryptography`. Use the resolved installed Skill path rather than assuming USERPROFILE when CODEX_HOME is configured.
+Use `-PythonExecutable` if Python discovery selects an environment without `cryptography`. Use the resolved installed Skill path rather than assuming a single default directory (such as `.agents/skills` or `.codex/skills`).
 
 Cross-platform Python equivalents (these do not imply cross-platform app automation support):
 
@@ -39,9 +39,9 @@ Unbound v0.4 files (payload version 2) cannot be imported or used as buyout enti
 If the applicable mode's trial allowance is used and no valid buyout exists, stop before app mutation and display the mode-specific first line followed by:
 
 > 欢迎关注“队长的生物实验室”微信公众号/小红书。
-> 39 元一次买断，绑定一台电脑；参考图重建与科研图元绘制均不限次数，同机 Illustrator/PowerPoint 共用。
+> 39 元一次买断，绑定一台电脑；参考图重建与科研图元绘制均不限次数，同机独立 SVG 输出与 Illustrator/PowerPoint 共用。
 > 如需购买，可联系微信 XBBen01 获取与本机绑定的 .svslicense 授权文件。
-> 不限次仅指 SVS 授权，不包含 Codex 第三方使用额度。
+> 不限次仅指 SVS 授权，不包含 AI 工具/模型第三方使用额度。
 
 If slots are merely reserved by unfinished trial jobs, finish/cancel those jobs rather than telling the user payment is required.
 

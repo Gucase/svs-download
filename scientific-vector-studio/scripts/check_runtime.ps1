@@ -31,9 +31,12 @@ $applicationReady = ($illustratorProgId -or $powerPointProgId)
 $licenseManager = Join-Path $PSScriptRoot 'license_manager.py'
 $comparisonTool = Join-Path $PSScriptRoot 'compare_figure_renders.py'
 $licenseImporter = Join-Path $PSScriptRoot 'import_license.ps1'
+$deliverSvgPy = Join-Path $PSScriptRoot 'deliver_svg.py'
+$deliverSvgPs1 = Join-Path $PSScriptRoot 'deliver_svg.ps1'
+$standaloneSvgReady = (Test-Path -LiteralPath $deliverSvgPy) -and (Test-Path -LiteralPath $deliverSvgPs1)
 
 [ordered]@{
-    ok = ($pythonOk -and $cryptographyOk -and $numpyVersion -and $pillowVersion -and (Test-Path -LiteralPath $nativeRunner) -and (Test-Path -LiteralPath $licenseManager) -and (Test-Path -LiteralPath $licenseImporter) -and (Test-Path -LiteralPath $comparisonTool) -and $applicationReady)
+    ok = ($pythonOk -and $cryptographyOk -and $numpyVersion -and $pillowVersion -and (Test-Path -LiteralPath $licenseManager) -and (Test-Path -LiteralPath $licenseImporter) -and (Test-Path -LiteralPath $comparisonTool) -and ($standaloneSvgReady -or $applicationReady))
     python = $pythonVersion
     fonttools = $fontToolsVersion
     cryptography = $cryptographyOk
@@ -42,6 +45,7 @@ $licenseImporter = Join-Path $PSScriptRoot 'import_license.ps1'
     license_manager = (Test-Path -LiteralPath $licenseManager)
     buyout_license_importer = (Test-Path -LiteralPath $licenseImporter)
     comparison_tool = (Test-Path -LiteralPath $comparisonTool)
+    standalone_svg_delivery = $standaloneSvgReady
     native_illustrator_runtime = (Test-Path -LiteralPath $nativeRunner)
     illustrator_30_registered = $illustratorProgId
     illustrator_running = ($null -ne $illustratorProcess)

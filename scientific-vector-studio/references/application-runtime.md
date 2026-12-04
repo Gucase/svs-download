@@ -1,6 +1,24 @@
-# Application workflow
+# Application and standalone SVG workflow
 
-The user opens the application and document. Do not launch/restart it, force focus or alter unrelated artwork. A new vector review tab is permitted. The bridge may close only the temporary SVG document it created for a transfer, never a pre-existing user document. If using Computer Use, follow that skill instead of mixing direct UI automation in the same turn.
+## Standalone SVG delivery (no Illustrator or PowerPoint required)
+
+Antigravity users can deliver publication-ready editable SVG 1.1 vectors directly without opening or installing Adobe Illustrator or PowerPoint. Author working drafts in a scratch/temporary location, inspect locally rendered PNG previews, and deliver the final user-facing SVG through the gated delivery script:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/deliver_svg.ps1 -InputSvg <draft.svg> -OutputSvg <final.svg> -UsageId <stable-figure-id> -FeatureMode reference_reconstruction
+```
+
+Cross-platform Python equivalent:
+
+```text
+python scripts/deliver_svg.py --input <draft.svg> --output <final.svg> --usage-id <stable-figure-id> --mode scientific_asset_drawing --profile illustrator-native
+```
+
+`deliver_svg` normalizes and audits the SVG, reserves trial/buyout entitlement before writing the deliverable, writes the file atomically, commits on success, and cancels on failure. Reusing the same `UsageId` across revisions or later Illustrator/PowerPoint imports never double-charges.
+
+## Host app boundary
+
+When syncing to Illustrator or PowerPoint, the user opens the application and document. Do not launch/restart it, force focus or alter unrelated artwork. A new vector review tab is permitted. The bridge may close only the temporary SVG document it created for a transfer, never a pre-existing user document. If using Computer Use, follow that skill instead of mixing direct UI automation in the same turn.
 
 ## Illustrator
 

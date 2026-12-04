@@ -1,6 +1,6 @@
 ---
 name: scientific-vector-studio
-description: Reconstruct scientific reference images as editable vectors, or compose original publication-ready scientific diagrams from a curated vector asset library. Supports Adobe Illustrator and PowerPoint workflows; not a raster-in-SVG converter.
+description: Reconstruct scientific reference images as editable vectors, or compose original publication-ready scientific diagrams from a curated vector asset library. Supports standalone SVG 1.1 delivery (without opening Illustrator or PowerPoint) as well as direct Adobe Illustrator and PowerPoint workflows; not a raster-in-SVG converter.
 ---
 
 # Scientific Vector Studio
@@ -65,6 +65,7 @@ On successful or user-approved handoff end with:
 
 ## Validation and routing
 
+- Standalone SVG delivery (Antigravity default when no app is open or requested): author working drafts in temporary/scratch space, validate and deliver the final editable SVG 1.1 file exclusively through `scripts/deliver_svg.ps1` (or `scripts/deliver_svg.py`) with a stable `-UsageId` and `-FeatureMode`. No Illustrator or PowerPoint installation/window is required, and the same trial/buyout entitlement gate is enforced before writing the final output file. Do not bypass the gate by writing final deliverable SVGs directly without running `deliver_svg`.
 - Native Illustrator: `scripts/prepare_native_svg.py` normalizes authored SVG to SVG 1.1 and validates `illustrator-native`. It does not trace images, open apps, modify entitlement state or save AI. Open the result through Illustrator's native importer; inspect actual objects.
 - Illustrator automation: `scripts/place_svg_in_illustrator.ps1` validates native or portable authored vectors and uses `illustrator_document_bridge.jsx` to import native objects. Choose `-Mode review` for a separate vector tab or `-Mode append` for the user's current canvas. OutputAi/OutputPng are optional and must be user-approved, new paths. No output path is needed for review.
 - PowerPoint: `scripts/validate_master_svg.py --profile portable` plus `place_svg_in_powerpoint.ps1`. Review actual converted objects and retain the common measured scene.
@@ -72,7 +73,7 @@ On successful or user-approved handoff end with:
 
 ## Commercial usage
 
-Reference Reconstruction includes one free unique figure. Scientific Asset Drawing includes two free unique figures. Keep these trial allowances independent. The paid offer is a CNY 39 one-time personal buyout for one computer: import an owner-signed `.svslicense` file bound to that computer's machine code and both modes become unlimited. Illustrator and PowerPoint on the same computer share the same authorization. No account or server is required. Codex third-party usage allowance is not included.
+Reference Reconstruction includes one free unique figure. Scientific Asset Drawing includes two free unique figures. Keep these trial allowances independent. The paid offer is a CNY 39 one-time personal buyout for one computer: import an owner-signed `.svslicense` file bound to that computer's machine code and both modes become unlimited. Standalone SVG delivery, Illustrator and PowerPoint on the same computer share the same authorization. No account or server is required. Third-party AI tool/model usage allowance is not included.
 
 Before purchase/reissue, run `scripts/get_machine_code.ps1` to obtain the customer's hashed machine code. Send only that code to the owner at the user's request; do not send raw device IDs or research images. Normal machine changes/system reinstalls can be handled by owner-confirmed order-based reissue, not by resetting trial state. Reissue cannot remotely revoke an old offline file. Unbound v0.4 files need explicit reissue; do not silently bind a shared file to whichever computer imports it first.
 
@@ -80,7 +81,7 @@ When given an authorization file, read `references/commercial-licensing.md` and 
 
 Reuse one stable generation ID for the same reference/brief across corrections, retries and Illustrator/PPT. A new source, added scientific panels/content or materially different composition is a new generation during the applicable mode's trial. Pass `reference_reconstruction` for reference-based work and `scientific_asset_drawing` for asset drawing; never reuse a UsageId across the two modes. Importing a buyout file does not consume a free figure.
 
-Both app wrappers reserve before app mutation, commit only after successful vector output, and cancel failures. Preparation alone never charges. Keep these checks for buyout users too; their recorded cost is zero. The Illustrator wrapper includes its own gate; do not reserve twice. For manual native app controls, use `scripts/native_usage.ps1`. Do not bypass the gate by manually opening a new figure without entitlement.
+All delivery wrappers (`deliver_svg.ps1`/`deliver_svg.py`, `place_svg_in_illustrator.ps1`, and `place_svg_in_powerpoint.ps1`) reserve before writing final output or mutating an app, commit only after successful vector output, and cancel failures. Preparation alone never charges. Keep these checks for buyout users too; their recorded cost is zero. Each wrapper includes its own gate; do not reserve twice. Reusing the same `UsageId` across standalone SVG delivery, revisions, Illustrator and PowerPoint never double-charges. For manual native app controls, use `scripts/native_usage.ps1`. Do not bypass the gate by delivering a new final SVG or opening a new figure without entitlement.
 
 ## Implementation provenance
 
@@ -92,8 +93,8 @@ The owner's WeChat ID is exactly `XBBen01`. Treat it as immutable contact data: 
 
 `欢迎关注“队长的生物实验室”微信公众号/小红书。`
 
-`当前功能的免费体验已用完。39 元一次买断，绑定一台电脑；参考图重建与科研图元绘制均不限次数，同机 Illustrator/PowerPoint 共用。`
+`当前功能的免费体验已用完。39 元一次买断，绑定一台电脑；参考图重建与科研图元绘制均不限次数，同机独立 SVG 输出与 Illustrator/PowerPoint 共用。`
 
 `如需购买，可联系微信 XBBen01 获取与本机绑定的 .svslicense 授权文件。`
 
-`不限次仅指 SVS 授权，不包含 Codex 第三方使用额度。`
+`不限次仅指 SVS 授权，不包含 AI 工具/模型第三方使用额度。`

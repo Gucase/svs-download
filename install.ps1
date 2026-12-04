@@ -3,15 +3,26 @@
 [CmdletBinding()]
 param(
     [switch]$Force,
-    [string]$InstallRoot = (Join-Path $env:USERPROFILE '.codex\skills')
+    [ValidateSet('antigravity', 'codex')]
+    [string]$Target = 'antigravity',
+    [string]$InstallRoot,
+    [string]$Branch = 'main'
 )
 
 $ErrorActionPreference = 'Stop'
-$assetUrl = 'https://github.com/Gucase/svs-download/releases/latest/download/scientific-vector-studio.zip'
-$checksumsUrl = 'https://github.com/Gucase/svs-download/releases/latest/download/SHA256SUMS.txt'
+
+if ([string]::IsNullOrWhiteSpace($InstallRoot)) {
+    if ($Target -eq 'codex') {
+        $InstallRoot = Join-Path $env:USERPROFILE '.codex\skills'
+    }
+    else {
+        $InstallRoot = Join-Path $env:USERPROFILE '.agents\skills'
+    }
+}
+
+$archiveUrl = "https://github.com/Gucase/svs-download/archive/refs/heads/$Branch.zip"
 $temporaryRoot = Join-Path ([IO.Path]::GetTempPath()) ("svs-install-" + [guid]::NewGuid().ToString('N'))
-$archivePath = Join-Path $temporaryRoot 'scientific-vector-studio.zip'
-$checksumsPath = Join-Path $temporaryRoot 'SHA256SUMS.txt'
+$archivePath = Join-Path $temporaryRoot 'svs-download.zip'
 $extractPath = Join-Path $temporaryRoot 'extracted'
 $targetPath = Join-Path $InstallRoot 'scientific-vector-studio'
 
@@ -25,19 +36,15 @@ function Resolve-SvsPython {
 
 try {
     New-Item -ItemType Directory -Path $temporaryRoot | Out-Null
-    Invoke-WebRequest -Uri $assetUrl -OutFile $archivePath -UseBasicParsing
-    Invoke-WebRequest -Uri $checksumsUrl -OutFile $checksumsPath -UseBasicParsing
-
-    $checksumLine = Select-String -LiteralPath $checksumsPath -Pattern 'scientific-vector-studio\.zip$' | Select-Object -First 1
-    if (-not $checksumLine) { throw 'Release checksum entry was not found.' }
-    $expectedHash = ($checksumLine.Line -split '\s+')[0].ToLowerInvariant()
-    $actualHash = (Get-FileHash -LiteralPath $archivePath -Algorithm SHA256).Hash.ToLowerInvariant()
-    if ($actualHash -ne $expectedHash) { throw 'Release checksum verification failed.' }
+    Write-Host "Downloading Scientific Vector Studio ($Target / $Branch)..."
+    Invoke-WebRequest -Uri $archiveUrl -OutFile $archivePath -UseBasicParsing
 
     Expand-Archive -LiteralPath $archivePath -DestinationPath $extractPath
-    $stagedSkill = Join-Path $extractPath 'scientific-vector-studio'
+    $repoRoot = Get-ChildItem -LiteralPath $extractPath -Directory | Select-Object -First 1
+    if ($null -eq $repoRoot) { throw 'Downloaded archive did not contain an extracted repository folder.' }
+    $stagedSkill = Join-Path $repoRoot.FullName 'scientific-vector-studio'
     if (-not (Test-Path -LiteralPath (Join-Path $stagedSkill 'SKILL.md'))) {
-        throw 'The release does not contain a valid scientific-vector-studio skill folder.'
+        throw 'The archive does not contain a valid scientific-vector-studio skill folder.'
     }
 
     New-Item -ItemType Directory -Path $InstallRoot -Force | Out-Null

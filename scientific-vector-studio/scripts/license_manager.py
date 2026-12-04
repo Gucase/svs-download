@@ -37,9 +37,9 @@ FREE_FIGURES = TRIAL_LIMITS[REFERENCE_RECONSTRUCTION]
 CONTACT_WECHAT = "XBBen01"
 PURCHASE_MESSAGE_SUFFIX = (
     "欢迎关注“队长的生物实验室”微信公众号/小红书。\n"
-    "39 元一次买断，绑定一台电脑；参考图重建与科研图元绘制均不限次数，同机 Illustrator/PowerPoint 共用。\n"
+    "39 元一次买断，绑定一台电脑；参考图重建与科研图元绘制均不限次数，同机独立 SVG 输出与 Illustrator/PowerPoint 共用。\n"
     f"如需购买，可联系微信 {CONTACT_WECHAT} 获取与本机绑定的 .svslicense 授权文件。\n"
-    "不限次仅指 SVS 授权，不包含 Codex 第三方使用额度。"
+    "不限次仅指 SVS 授权，不包含 AI 工具/模型第三方使用额度。"
 )
 MACHINE_CODE_RE = re.compile(r"^SVS-MACHINE-1\.[0-9a-f]{64}$")
 
